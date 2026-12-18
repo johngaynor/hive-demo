@@ -1,0 +1,5 @@
+# What a card's agents may run in this repo with no one asked, beside what hive
+# always allows.
+commands: []
+
+automerge: false
