@@ -1,4 +1,4 @@
-# Deploys the static site in site/ to GitHub Pages on each push to main that changes it.
+# Builds the site in site/ with Eleventy and deploys it to GitHub Pages on each push to main that changes it.
 name: Pages
 
 on:
@@ -6,6 +6,9 @@ on:
     branches: [main]
     paths:
       - site/**
+      - src/docs.js
+      - eleventy.config.js
+      - package.json
       - .github/workflows/pages.yml
 
 permissions:
@@ -26,8 +29,13 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm install --ignore-scripts
+      - run: npm run build
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: site
+          path: _site
       - id: deployment
         uses: actions/deploy-pages@v4

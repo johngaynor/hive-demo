@@ -1,0 +1,74 @@
+{%- set nav = collections.docs | docsNav(page.url) -%}
+{%- set toc = content | docsToc -%}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hive docs: {{ title }}</title>
+{%- if description %}
+<meta name="description" content="{{ description }}">
+{%- endif %}
+<link rel="stylesheet" href="{{ 'docs.css' | rel(page.url) }}">
+<script src="{{ 'docs.js' | rel(page.url) }}" defer></script>
+</head>
+<body>
+<div class="docs">
+
+<header class="docs-header">
+<div class="docs-bar">
+<a href="{{ '' | rel(page.url) }}" class="section-title name">Hive</a>
+<span class="ui-sm docs-label">Docs</span>
+<span class="spacer"></span>
+<a href="#github" class="ui">GitHub</a>
+<a href="#start" class="hive-button hive-button-primary hive-button-lg ui">Get Hive</a>
+</div>
+</header>
+
+<div class="docs-body">
+
+<nav aria-label="Docs" class="ui docs-nav">
+{%- for group in nav.groups %}
+<div class="docs-group">
+<span class="ui-xs group-name">{{ group.name }}</span>
+{%- for item in group.pages %}
+<a href="{{ item.url | rel(page.url) }}"{% if item.mono %} class="mono-sm"{% endif %}{% if item.current %} aria-current="page"{% endif %}>{% if item.current %}<span class="hive-light"></span>{% endif %}{{ item.title }}</a>
+{%- endfor %}
+</div>
+{%- endfor %}
+</nav>
+
+<main class="prose">
+<p class="ui-sm crumbs">{{ group }} <span class="hive-chevron hive-chevron-right"></span> {{ title }}</p>
+<h1 class="page-title">{{ title }}</h1>
+{%- if description %}
+<p class="body lead">{{ description }}</p>
+{%- endif %}
+
+{{ content | safe }}
+
+{%- if nav.previous or nav.next %}
+<nav aria-label="Next and previous" class="pager">
+{%- if nav.previous %}
+<a href="{{ nav.previous.url | rel(page.url) }}"><span class="ui-xs">Previous</span><span class="ui">{{ nav.previous.title }}</span></a>
+{%- endif %}
+{%- if nav.next %}
+<a href="{{ nav.next.url | rel(page.url) }}" class="pager-next"><span class="ui-xs">Next</span><span class="ui">{{ nav.next.title }}</span></a>
+{%- endif %}
+</nav>
+{%- endif %}
+</main>
+
+{%- if toc.length %}
+<aside aria-label="On this page" class="ui-sm docs-toc">
+<span class="ui-xs toc-name">On this page</span>
+{%- for entry in toc %}
+<a href="#{{ entry.id }}">{{ entry.html | safe }}</a>
+{%- endfor %}
+</aside>
+{%- endif %}
+
+</div>
+</div>
+</body>
+</html>
