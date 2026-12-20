@@ -2,5 +2,17 @@
 # always allows.
 commands: []
 
-automerge: false
+# Whether hive merges a card's pull request itself once its checks pass, and
+# the files that only a person may merge: a pull request that changes one of
+# them waits for a person.
+automerge: true
+automerge-except:
+  - .github/workflows/
+  - justfile
+  - package.json
+  - package-lock.json
+  - CLAUDE.md
+  - .claude/
+  - .mcp.json
+
 issues: LAB
