@@ -16,3 +16,9 @@ automerge-except:
   - .mcp.json
 
 issues: LAB
+
+# The design system that this repo's cards follow, and the prototypes doc that
+# they take their screens from: each is one claude.ai artifact link.
+design:
+  system: https://claude.ai/artifact/2ro6X4Grh8Vw84bpP2wKxH
+  prototypes: https://claude.ai/artifact/C3jXJUGUkDYPq69LJB4PwS
