@@ -13,3 +13,10 @@ The `Pages` workflow (`.github/workflows/pages.yml`) deploys `site/` to GitHub P
 Once, in the repo's settings, Pages' source must be set to "GitHub Actions"; until then the deploy fails.
 
 The custom domain `hive.johngaynor.dev` and "Enforce HTTPS" are set in the repo's Pages settings on GitHub, not in a file in the repo. The domain's DNS record in Cloudflare is a CNAME to `johngaynor.github.io`, and it must stay "DNS only" (not proxied): GitHub can only issue and renew its HTTPS certificate for the domain while it is.
+
+## Design
+
+- [Design system](https://claude.ai/artifact/2ro6X4Grh8Vw84bpP2wKxH): the colors, type, spacing and components that the site follows.
+- [Prototypes doc](https://claude.ai/artifact/C3jXJUGUkDYPq69LJB4PwS): the screens that the site's pages are taken from.
+
+`hive.yaml` (under `design`) is where hive reads these links from, so keep the two places the same.
