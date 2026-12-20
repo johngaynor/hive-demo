@@ -1,0 +1,115 @@
+/* Hive docs. Colors, type and spacing are the Hive design system's tokens, as in style.css. */
+
+@font-face { font-family: "Marcellus"; src: url("fonts/marcellus-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Inter Variable"; src: url("fonts/inter-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "JetBrains Mono Variable"; src: url("fonts/jetbrains-mono-latin-wght-normal.woff2") format("woff2"); font-weight: 100 800; font-style: normal; font-display: swap; }
+
+:root {
+  --background: #050505;
+  --chrome: #0e0e0d;
+  --surface: #000000;
+  --raised: #1d1c1a;
+  --fg-1: #efe9dd;
+  --fg-2: #aaa497;
+  --fg-3: #8a8a8a;
+  --fg-terminal: #e9e4dc;
+  --border: #ffffff14;
+  --input: #67625a;
+  --hover: #ffffff0f;
+  --selected: #ffffff1f;
+  --honey: #ffaf00;
+  --warning: #ff8700;
+  --space-0_5: 2px;
+  --space-1_5: 6px;
+  --space-2: 8px;
+  --space-2_5: 10px;
+  --space-3: 12px;
+  --radius-well: 4px;
+  --radius-control: 6px;
+  --radius-plate: 14px;
+  --shadow-plate: inset 0 0 0 1px #ffffff14;
+  --hairline: 1px;
+  --light: 6px;
+  --control-sm: 18px;
+  --control-lg: 32px;
+  --font-display: Marcellus, Georgia, serif;
+  --font-sans: "Inter Variable", Inter, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+
+.page-title { font-family: var(--font-display); font-size: 32px; line-height: 1.1; font-weight: 400; letter-spacing: -0.01em; }
+.section-title { font-family: var(--font-display); font-size: 22px; line-height: 1.1; font-weight: 400; letter-spacing: -0.01em; }
+.body { font-family: var(--font-sans); font-size: 16px; line-height: 1.5; font-weight: 400; }
+.body-sm { font-family: var(--font-sans); font-size: 15px; line-height: 1.5; font-weight: 400; }
+.ui { font-family: var(--font-sans); font-size: 13px; line-height: 1.4; font-weight: 400; }
+.ui-sm { font-family: var(--font-sans); font-size: 12px; line-height: 1.25; font-weight: 400; }
+.ui-xs { font-family: var(--font-sans); font-size: 11px; line-height: 1.25; font-weight: 400; }
+.mono-sm { font-family: var(--font-mono); font-size: 13px; line-height: 18px; font-weight: 400; }
+
+body { margin: 0; background: #0d0b0a; }
+a { color: var(--fg-2); text-decoration: none; }
+a:hover { color: var(--fg-1); }
+a:focus-visible, .hive-button:focus-visible { outline: 2px solid var(--fg-1); outline-offset: 2px; }
+
+/* Button, light and chevron: the system's components. */
+.hive-button { box-sizing: border-box; display: inline-flex; flex: none; align-items: center; justify-content: center; gap: var(--space-1_5); height: 24px; margin: 0; padding: 0 var(--space-2_5); background: var(--raised); border: var(--hairline) solid var(--input); border-radius: var(--radius-control); color: var(--fg-1); font-weight: 500; white-space: nowrap; cursor: pointer; }
+.hive-button-sm { height: var(--control-sm); padding: 0 var(--space-2); }
+.hive-button-lg { height: var(--control-lg); padding: 0 var(--space-3); }
+.hive-button-primary { background: var(--honey); border-color: var(--honey); color: var(--background); }
+.hive-button-primary:hover { color: var(--background); }
+.hive-button:hover { background-image: linear-gradient(var(--hover), var(--hover)); }
+.hive-button[hidden] { display: none; }
+.hive-light { display: block; flex: none; box-sizing: border-box; width: var(--light); height: var(--light); background: currentColor; color: var(--honey); }
+.hive-chevron { display: inline-block; flex: none; box-sizing: border-box; width: var(--light); height: var(--light); margin: 0 6px 1px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: translateX(-25%) rotate(-45deg); }
+
+.docs { min-height: 100vh; background: #0d0b0a; color: var(--fg-1); font-family: var(--font-sans); }
+
+.docs-header { border-bottom: 1px solid var(--border); }
+.docs-bar { max-width: 1360px; margin: 0 auto; padding: 16px 40px; display: flex; flex-wrap: wrap; align-items: center; gap: 24px; box-sizing: border-box; }
+.docs-bar .name { color: var(--fg-1); }
+.docs-bar .spacer { flex-grow: 1; }
+.docs-bar .docs-label { color: var(--fg-3); }
+.docs-bar a.ui { font-size: 15px; }
+
+.docs-body { max-width: 1360px; margin: 0 auto; padding: 0 40px; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 56px; box-sizing: border-box; }
+
+.docs-nav { flex: 1 1 220px; max-width: 240px; padding: 40px 0; display: flex; flex-direction: column; gap: 28px; }
+.docs-group { display: flex; flex-direction: column; gap: 2px; }
+.docs-group .group-name { padding: 0 10px 8px; color: var(--fg-3); font-weight: 600; }
+.docs-group a { display: flex; align-items: center; gap: 8px; padding: 7px 10px; border-radius: 6px; }
+.docs-group a[aria-current="page"] { background: var(--selected); color: var(--fg-1); }
+
+.docs-toc { flex: 1 1 180px; max-width: 200px; padding: 40px 0; display: flex; flex-direction: column; gap: 10px; }
+.docs-toc .toc-name { color: var(--fg-3); font-weight: 600; }
+
+.prose { flex: 999 1 560px; min-width: 0; max-width: 720px; padding: 40px 0 96px; display: flex; flex-direction: column; gap: 20px; }
+.prose > * { margin: 0; }
+.prose .crumbs { color: var(--fg-3); }
+.prose h1 { font-size: 44px; }
+.prose .lead { color: var(--fg-2); font-size: 18px; }
+.prose h2 { margin-top: 24px; font-family: var(--font-display); font-size: 26px; line-height: 1.1; font-weight: 400; letter-spacing: -0.01em; }
+.prose p, .prose ul, .prose ol { font-size: 16px; line-height: 1.5; color: var(--fg-2); }
+.prose ul, .prose ol { padding-left: 22px; display: flex; flex-direction: column; gap: 6px; }
+.prose p a, .prose li a { color: var(--honey); text-decoration: underline; text-underline-offset: 3px; }
+.prose :not(pre) > code { font-family: var(--font-mono); font-size: 13px; line-height: 18px; padding: 2px 6px; background: var(--raised); border-radius: 4px; color: var(--fg-1); }
+
+/* A terminal block: its caption and Copy button, then the commands. */
+.terminal { margin: 0; background: var(--surface); border-radius: var(--radius-plate); box-shadow: var(--shadow-plate); overflow: hidden; }
+.terminal figcaption { display: flex; align-items: center; gap: 8px; padding: 10px 16px; border-bottom: 1px solid var(--border); }
+.terminal .terminal-name { flex-grow: 1; color: var(--fg-3); }
+.terminal pre { margin: 0; padding: 18px 20px; color: var(--fg-terminal); white-space: pre-wrap; }
+.terminal .prompt { color: var(--fg-3); user-select: none; }
+
+/* A callout: a note, or a "Waits for you". */
+.callout { display: flex; flex-direction: column; gap: 6px; padding: 16px 18px; background: var(--chrome); border: 1px solid var(--border); border-radius: var(--radius-well); }
+.callout .callout-title { display: flex; align-items: center; gap: 8px; color: var(--fg-1); font-weight: 600; }
+.callout p { margin: 0; color: var(--fg-2); }
+.callout-waits { border-color: color-mix(in srgb, var(--warning) 45%, transparent); }
+.callout-waits .callout-title { color: var(--warning); }
+.callout-waits .hive-light { color: var(--warning); }
+
+.pager { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 32px !important; }
+.pager a { display: flex; flex-direction: column; gap: 4px; padding: 16px 18px; border: 1px solid var(--border); border-radius: var(--radius-well); }
+.pager a .ui-xs { color: var(--fg-3); }
+.pager a .ui { color: var(--fg-1); }
+.pager .pager-next { grid-column: 2; align-items: flex-end; }
